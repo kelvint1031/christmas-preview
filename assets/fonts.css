@@ -1,0 +1,24 @@
+@font-face {
+  font-family: "Card CJK";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./fonts/card-cjk-400.woff2") format("woff2");
+  unicode-range: U+3000-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Card Latin";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./fonts/noto-serif-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Card Latin";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./fonts/noto-serif-latin-400-italic.woff2") format("woff2");
+}

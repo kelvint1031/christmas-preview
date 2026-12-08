@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; connect-src 'none'; base-uri 'none'" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <title>Sakura Dream Universe · For 圣诞来客</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/fonts.css" />
+    <link rel="stylesheet" href="./assets/card.css" />
+    <script defer src="./assets/music-envelope.js"></script>
+    <script defer src="./assets/card.js"></script>
+    <script defer src="./assets/tree-3d.js"></script>
+  </head>
+  <body data-offline>
+    <canvas id="sky"></canvas>
+    <div id="stage"></div>
+    <canvas id="tree"></canvas><canvas id="magic"></canvas>
+    <main id="world" inert>
+      <header>
+        <p class="recipient">To: 圣诞来客</p>
+        <h1>Merry Christmas</h1>
+      </header>
+      <div id="garden">
+        <button class="bunny" aria-label="围巾兔兔">
+          <svg viewBox="0 0 100 128" aria-hidden="true">
+            <use href="#rabbit" />
+            <path
+              d="M30 79 Q50 87 71 79 L70 89 Q50 97 30 89Z M59 88 L70 113 L78 107 L69 86"
+              fill="url(#scarf)"
+            />
+          </svg>
+        </button>
+        <div id="gifts">
+          <button class="gift" data-gift="0" aria-label="打开第一份礼物">
+            <i></i><b></b></button
+          ><button class="gift" data-gift="1" aria-label="打开第二份礼物">
+            <i></i><b></b></button
+          ><button class="gift" data-gift="2" aria-label="打开第三份礼物">
+            <i></i><b></b>
+          </button>
+        </div>
+        <button class="bunny" aria-label="爱心兔兔">
+          <svg viewBox="0 0 100 128" aria-hidden="true">
+            <use href="#rabbit" />
+            <path
+              d="M50 108 C16 85 37 73 50 88 C63 73 84 85 50 108"
+              fill="url(#scarf)"
+              stroke="#fff0f7"
+              stroke-width="1.5"
+            />
+          </svg>
+        </button>
+      </div>
+      <div id="wish">
+        <span>圣诞快乐，愿星光陪伴你的每一天。</span>
+        <span class="wish-english" lang="en">May your Christmas be filled with joy and starlight.</span>
+      </div>
+      <div id="hint">点击兔兔、礼物盒或星空，发现藏起来的小惊喜。</div>
+      <nav aria-label="贺卡控制">
+        <button id="controlsToggle" aria-expanded="false" aria-controls="controlActions">◌ 控制</button>
+        <div id="controlActions">
+          <button id="music">♫ 播放</button><button id="replay">↻ 重播</button
+          ><button id="full">⛶ 全屏</button><button id="hide">◌ 沉浸</button>
+        </div>
+      </nav>
+      <button id="restore" hidden>显示控制</button>
+      <div id="status" role="status"></div>
+    </main>
+    <section id="cover">
+      <svg class="coverheart" viewBox="0 0 128 90" aria-hidden="true">
+        <defs>
+          <linearGradient id="cover-light" x2="70%" y2="100%">
+            <stop stop-color="#fff4e8" />
+            <stop offset=".57" stop-color="#ffc8df" />
+            <stop offset="1" stop-color="#b976a0" />
+          </linearGradient>
+        </defs>
+        <path class="cover-orbit" d="M114 35c17 4 9 15-17 26-27 11-63 17-82 13C-1 70 6 59 23 50" />
+        <path d="M64 72C51 61 27 44 28 28c1-20 25-24 36-7 11-17 35-13 36 7 1 16-23 33-36 44Z" stroke="url(#cover-light)" />
+        <path class="cover-spark" d="M108 15v12m-6-6h12M20 30v8m-4-4h8m75 40v10m-5-5h10" />
+      </svg>
+      <div class="eyebrow">SAKURA DREAM UNIVERSE</div>
+      <h2>For 圣诞来客</h2>
+      <button id="open">开启你的圣诞世界 ♡</button
+      ><small>测试铃声 · 本地音频</small>
+    </section>
+    <div id="dialogShade" hidden></div>
+    <dialog id="letter" role="dialog" aria-labelledby="letterTitle">
+      <button id="close" aria-label="关闭">×</button>
+      <div id="letterScroll" tabindex="0" role="region" aria-labelledby="letterTitle">
+        <svg class="letter-rabbit" viewBox="0 0 100 128" aria-hidden="true">
+          <use href="#rabbit" />
+        </svg>
+        <h2 id="letterTitle"></h2>
+        <p id="letterMessage"></p>
+        <form
+          name="christmas-wish"
+          hidden
+        >
+          <p id="wishPrivacy">
+            此贺卡不会自动发送愿望给制作者。你可以复制愿望，再到微信聊天中手动粘贴发送。请勿填写联系方式或其他敏感信息。
+          </p>
+          <label for="wishInput">你的圣诞愿望</label>
+          <textarea
+            id="wishInput"
+            name="wish"
+            maxlength="150"
+            required
+            rows="3"
+            placeholder="在这里写下你的小愿望……"
+            aria-describedby="wishPrivacy"
+          ></textarea>
+          <button id="sendWish" type="submit">复制愿望 ♡</button>
+          <p id="wishFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </dialog>
+    <audio id="track" preload="none" src="./assets/test-chimes.wav"></audio
+    ><svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <radialGradient id="fur" cx="36%" cy="25%" r="77%">
+          <stop stop-color="#fffaf1" />
+          <stop offset=".53" stop-color="#f4e7df" />
+          <stop offset=".79" stop-color="#e2c3c6" />
+          <stop offset="1" stop-color="#9c6e87" />
+        </radialGradient>
+        <radialGradient id="bunny-belly" cx="44%" cy="34%" r="69%">
+          <stop stop-color="#fff9ef" />
+          <stop offset=".62" stop-color="#ead5d0" />
+          <stop offset="1" stop-color="#d0a7ac" />
+        </radialGradient>
+        <radialGradient id="inner-ear" cx="36%" cy="25%" r="72%">
+          <stop stop-color="#f9d4d1" />
+          <stop offset=".56" stop-color="#e7a5b5" />
+          <stop offset="1" stop-color="#c17a98" />
+        </radialGradient>
+        <linearGradient id="scarf" x2="80%" y2="100%">
+          <stop stop-color="#f6c3cf" />
+          <stop offset=".52" stop-color="#c77c9e" />
+          <stop offset="1" stop-color="#8d4b74" />
+        </linearGradient>
+        <radialGradient id="contact">
+          <stop stop-color="#10070d" stop-opacity=".94" />
+          <stop offset="1" stop-color="#10070d" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="cheek">
+          <stop stop-color="#f4a0bb" stop-opacity=".85" />
+          <stop offset="1" stop-color="#f4a0bb" stop-opacity="0" />
+        </radialGradient>
+        <g id="rabbit">
+          <ellipse cx="51" cy="122" rx="46" ry="6" fill="url(#contact)" />
+          <g class="ears">
+            <ellipse
+              cx="37"
+              cy="30"
+              rx="11"
+              ry="27"
+              fill="url(#fur)"
+              transform="rotate(-12 37 30)"
+            />
+            <ellipse
+              cx="65"
+              cy="29"
+              rx="11"
+              ry="27"
+              fill="url(#fur)"
+              transform="rotate(12 65 29)"
+            />
+            <ellipse
+              cx="37"
+              cy="29"
+              rx="5"
+              ry="18"
+              fill="url(#inner-ear)"
+              transform="rotate(-12 37 29)"
+            />
+            <ellipse
+              cx="65"
+              cy="29"
+              rx="5"
+              ry="18"
+              fill="url(#inner-ear)"
+              transform="rotate(12 65 29)"
+            />
+          </g>
+          <ellipse cx="77" cy="103" rx="11" ry="10" fill="url(#fur)" />
+          <ellipse cx="50" cy="96" rx="29" ry="26" fill="url(#fur)" />
+          <ellipse cx="51" cy="100" rx="20" ry="20" fill="url(#bunny-belly)" />
+          <ellipse cx="32" cy="101" rx="8" ry="12" transform="rotate(18 32 101)" fill="url(#fur)" />
+          <ellipse cx="69" cy="101" rx="8" ry="12" transform="rotate(-18 69 101)" fill="url(#fur)" />
+          <ellipse cx="29" cy="116" rx="13" ry="7" fill="url(#fur)" />
+          <ellipse cx="71" cy="116" rx="13" ry="7" fill="url(#fur)" />
+          <path d="M17 63c0-20 14-32 33-32 21 0 33 14 33 32 0 19-15 28-33 28-17 0-33-10-33-28Z" fill="url(#fur)" />
+          <ellipse cx="41" cy="72" rx="10" ry="8" fill="url(#bunny-belly)" opacity=".65" />
+          <ellipse cx="59" cy="72" rx="10" ry="8" fill="url(#bunny-belly)" opacity=".65" />
+          <g class="eyes" fill="#32242b">
+            <ellipse cx="38" cy="62" rx="3.8" ry="5" />
+            <ellipse cx="62" cy="62" rx="3.8" ry="5" />
+            <circle cx="37" cy="60" r="1.2" fill="#fffaee" />
+            <circle cx="61" cy="60" r="1.2" fill="#fffaee" />
+          </g>
+          <circle cx="30" cy="72" r="9" fill="url(#cheek)" />
+          <circle cx="70" cy="72" r="9" fill="url(#cheek)" />
+          <path d="M46 69 Q50 65 54 69 Q50 75 46 69" fill="#d484a2" />
+          <path
+            d="M50 72 Q46 78 43 74 M50 72 Q54 78 57 74"
+            fill="none"
+            stroke="#85586f"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </g>
+      </defs>
+    </svg>
+  </body>
+</html>
